@@ -125,9 +125,11 @@ alias npm-exec='PATH=$(npm bin):$PATH'
 
 # https://github.com/carlhuda/janus/wiki/Rvm
 # vim() { rvm system do /usr/local/bin/vim $@ }
-vm() { $EDITOR $(git status --short | awk ' { print $2 } '); }
-vc() { $EDITOR $(git show "${1:-HEAD}" --name-only --oneline --no-commit-id | sed '$d'); }
-vp() { $EDITOR $(git diff "${1:-staging}" "${2:-HEAD}" --name-only --oneline --no-commit-id --diff-filter=AM | sed '$d'); }
+vm() { $EDITOR -c "CodeDiff"; }
+vc() { local c="${1:-HEAD}"; $EDITOR -c "CodeDiff $c~1 $c"; }
+vp() { $EDITOR -c "CodeDiff ${1:-staging}...${2:-HEAD}"; }
+vpr() { $EDITOR -c "CodeDiff pr $1"; }
+vhd() { $EDITOR -c "CodeDiff history ${1:-staging}..HEAD"; }
 
 # phrase () {
 #   phraseapp $@ | jq -R '. as $raw | try fromjson catch $raw'

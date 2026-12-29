@@ -4,3 +4,4 @@ fullscreen = non-native-visible-menu
 theme = dark:Catppuccin Frappe,light:Catppuccin Latte
 confirm-close-surface = false
 quit-after-last-window-closed = true
+copy-on-select = clipboard

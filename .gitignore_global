@@ -85,5 +85,6 @@ docs/notion
 http-client.env.json
 docs/data
 docs/adr
+docs/specs
 .bookmarks
 skills-lock.json

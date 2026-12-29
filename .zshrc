@@ -101,3 +101,6 @@ eval "$(zoxide init zsh)"
 eval "$(direnv hook zsh)"
 eval "$(tv init zsh)"
 # source "$HOME/.config/television/shell/integration.zsh"
+
+# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
+case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac

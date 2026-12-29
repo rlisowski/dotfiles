@@ -127,3 +127,6 @@ export PATH="$PATH:$HOME/.rvm/bin"
 export PATH="$PATH:/Users/rafallisowski/.lmstudio/bin"
 # End of LM Studio CLI section
 
+
+# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
+case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac

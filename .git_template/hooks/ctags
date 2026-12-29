@@ -1,12 +1,26 @@
 #!/bin/sh
 set -e
-trap "rm -f .git/tags.$$" EXIT
+trap "rm -f .git/tags.$$ .git/tags.$$.raw" EXIT
 
-ripper=$(which ripper-tags)
-if [ -x "$ripper" ] ; then
-  ripper-tags --tag-relative --extra=q -R -f .git/tags.$$ --exclude=.git --exclude=.rsync_cache --exclude=node_modules --exclude=vendor/bundle
-fi
+ctags=/opt/homebrew/bin/ctags
+[ -x "$ctags" ] || exit 0
 
-ctags --append --tag-relative=yes -f .git/tags.$$
+"$ctags" -R --tag-relative=yes --extras=+q --fields=+n --languages=-JSON,-Yaml,-SQL,-RSpec -f .git/tags.$$.raw \
+  --exclude=.git --exclude=.rsync_cache --exclude=node_modules --exclude=vendor --exclude=tmp --exclude=log \
+  --exclude=public --exclude=builds --exclude=coverage --exclude=fixtures --exclude='*.min.js' 2>/dev/null
+
+awk -F'\t' '
+  { print }
+  $2 ~ /\.(rb|rake)$/ && $4 ~ /^[cmC]$/ {
+    for (i = 5; i <= NF; i++) if ($i ~ /^(class|module):/) {
+      scope = substr($i, index($i, ":") + 1)
+      gsub(/\./, "::", scope)
+      line = $0
+      sub(/^[^\t]*/, scope "::" $1, line)
+      print line
+    }
+  }
+' .git/tags.$$.raw |
+  LC_ALL=C sort -u > .git/tags.$$
 
 mv -f .git/tags.$$ .git/tags
